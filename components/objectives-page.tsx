@@ -48,6 +48,7 @@ export function ObjectivesPage() {
           <div>
             <h1 className="text-4xl font-bold mb-2 text-balance">Objetivos</h1>
             <p className="text-muted-foreground">Clique em um objetivo para ver detalhes e acompanhar progresso</p>
+         <p>aqui cabe diferenciar dos outros ja que objetivo e diferente</p>
           </div>
           <Button onClick={() => setIsDialogOpen(true)} className="gap-2">
             <Plus className="w-4 h-4" />

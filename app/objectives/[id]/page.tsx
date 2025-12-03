@@ -355,9 +355,9 @@ export default function ObjectivePage() {
                       >
                         <div>
                           <p className="font-medium">{task.titulo}</p>
-                          {task.dueDate && (
+                          {task.duedate && (
                             <p className="text-sm text-muted-foreground">
-                              Vence: {new Date(task.dueDate).toLocaleDateString("pt-BR")}
+                              Vence: {new Date(task.duedate).toLocaleDateString("pt-BR")}
                             </p>
                           )}
                         </div>

@@ -15,8 +15,9 @@ interface HabitCardProps {
 
 export function HabitCard({ habit }: HabitCardProps) {
   const [expanded, setExpanded] = useState(false)
-  const [modalOpen, setModalOpen] = useState(false) // Estado para controlar modal flutuante
+  const [modalOpen, setModalOpen] = useState(false) 
   const areaConfig = DEFAULT_AREAS.find((a) => a.value === habit.area)
+
 
   return (
     <>
@@ -43,11 +44,11 @@ export function HabitCard({ habit }: HabitCardProps) {
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-medium">Mínimo: {habit.minimumStreak} dias</p>
+            <p className="text-xs font-medium">Mínimo: {habit.minimumstreak} dias</p>
             <div className="w-full bg-muted rounded-full h-2">
               <div
                 className="bg-primary h-2 rounded-full transition-all"
-                style={{ width: `${Math.min(((habit.streak || 0) / habit.minimumStreak) * 100, 100)}%` }}
+                style={{ width: `${Math.min(((habit.streak || 0) / habit.minimumstreak) * 100, 100)}%` }}
               />
             </div>
           </div>

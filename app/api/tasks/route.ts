@@ -1,9 +1,9 @@
-import { storage } from "@/lib/storage"
+import { getTasks, createTask } from "@/lib/db"
 import { nanoid } from "nanoid"
 import type { Task } from "@/lib/types"
 
 export async function GET() {
-  const tasks = storage.getTasks()
+  const tasks = await getTasks()
   return Response.json(tasks)
 }
 
@@ -15,9 +15,10 @@ export async function POST(request: Request) {
       ...body,
       completed: false,
     }
-    storage.addTask(task)
+    await createTask(task)
     return Response.json(task, { status: 201 })
   } catch (error) {
     return Response.json({ error: "Failed to create task" }, { status: 400 })
   }
 }
+

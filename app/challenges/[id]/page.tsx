@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { useParams, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -17,6 +17,7 @@ export default function ChallengePage() {
   const [challenge, setChallenge] = useState<Challenge | null>(null)
   const [loading, setLoading] = useState(true)
   const [completedSteps, setCompletedSteps] = useState<string[]>([])
+  const throttleTimerRef = useRef<{ [key: string]: NodeJS.Timeout }>({})
 
   useEffect(() => {
     const fetchChallenge = async () => {
@@ -30,7 +31,34 @@ export default function ChallengePage() {
   }, [params.id])
 
   const handleStepToggle = (stepId: string) => {
-    setCompletedSteps((prev) => (prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId]))
+    // Update UI immediately
+    const newCompleted = completedSteps.includes(stepId)
+      ? completedSteps.filter((id) => id !== stepId)
+      : [...completedSteps, stepId]
+
+    setCompletedSteps(newCompleted)
+
+    // Clear existing timer for this step
+    if (throttleTimerRef.current[stepId]) {
+      clearTimeout(throttleTimerRef.current[stepId])
+    }
+
+    throttleTimerRef.current[stepId] = setTimeout(async () => {
+      try {
+        console.log('fgff')
+        await fetch(`/api/challenges/${challenge?.id}/steps/${stepId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ completed: newCompleted.includes(stepId) ,
+            challengeId: challenge?.id,
+            stepId: stepId
+          }),
+        })
+      } catch (error) {
+        console.error("Failed to update step:", error)
+      }
+      delete throttleTimerRef.current[stepId]
+    }, 300)
   }
 
   const handleComplete = async () => {

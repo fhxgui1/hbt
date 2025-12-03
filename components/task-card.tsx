@@ -27,6 +27,18 @@ export function TaskCard({ task, onToggle }: TaskCardProps) {
       })
     }
   }
+  interface Task {
+  duedata: string | Date; // Ajuste conforme seu modelo
+}
+
+
+// const today = new Date();
+// today.setHours(0, 0, 0, 0);
+// const due = new Date(task.duedata);
+// due.setHours(0, 0, 0, 0);
+// const isToday = due.getTime() === today.getTime();
+// const isPast = due.getTime() < today.getTime();
+// const result = isToday ? true : false;
 
   return (
     <Card className={task.completed ? "opacity-60" : ""}>
@@ -44,10 +56,10 @@ export function TaskCard({ task, onToggle }: TaskCardProps) {
         {task.descricao && <p className="text-sm text-muted-foreground">{task.descricao}</p>}
 
         <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          {task.dueDate && (
+          {task.duedate && (
             <div className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
-              {new Date(task.dueDate).toLocaleDateString("pt-BR")}
+              {new Date(task.duedate).toLocaleDateString("pt-BR")}
             </div>
           )}
           <div className="flex items-center gap-1">

@@ -13,7 +13,14 @@ export function HabitsPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   const fetchHabits = async () => {
-    
+        function diffDays(date1: string, date2: string) {
+          const d1 = new Date(date1);
+          const d2 = new Date(date2);
+          const diff = (d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24);
+          return Math.floor(diff);
+  }
+      const hoje = new Date().toISOString().split("T")[0];
+
     try {
       const response = await fetch("/api/habits")      
 
@@ -21,6 +28,40 @@ export function HabitsPage() {
       const data = await response.json()
       setHabits(data)
       console.log(data)
+ // Log detalhado de cada hábito
+      data?.forEach((habit: any, index: number) => {
+          let cc=0
+          let contador=0
+          for (const h of habit.steps) {
+              const diff= diffDays(h.datacomplete, hoje)
+              if(diff>1){
+                contador=1
+              }else if(diff<=1){
+                cc=1
+              }
+          }
+          
+          if(contador==1 && cc==0){
+              async function updd(id:number){
+                  const response = await fetch(`/api/habits/streak`, {
+                      method: "POST",
+                      headers: {
+                          "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify({
+                          id: habit.id,
+                          streak: 0
+                      })
+                  })
+                  if (!response.ok) {
+                      throw new Error(`HTTP error! status: ${response.status}`)
+                  }
+
+                  const data = await response.json()
+              }
+              updd(habit.id)                    
+          }
+      })
     } catch {
       setHabits([])
     } finally {

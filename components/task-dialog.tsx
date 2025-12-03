@@ -23,7 +23,7 @@ export function TaskDialog({ open, onOpenChange, onSuccess }: TaskDialogProps) {
   const [descricao, setDescricao] = useState("")
   const [area, setArea] = useState<string>("produtividade")
   const [recompensa, setRecompensa] = useState("10")
-  const [dueDate, setDueDate] = useState("")
+  const [duedate, setduedate] = useState("")
   const [objectiveId, setObjectiveId] = useState<string>("") // Adicionado atrelamento a objetivo
   const [objectives, setObjectives] = useState<Objective[]>([])
   const [loading, setLoading] = useState(false)
@@ -52,7 +52,7 @@ export function TaskDialog({ open, onOpenChange, onSuccess }: TaskDialogProps) {
           area,
           recompensa: Number.parseInt(recompensa),
           objectiveId: objectiveId || undefined, // Incluindo atrelamento
-          dueDate,
+          duedate,
         }),
       })
       if (!response.ok) throw new Error("Failed to create task")
@@ -60,7 +60,7 @@ export function TaskDialog({ open, onOpenChange, onSuccess }: TaskDialogProps) {
       setDescricao("")
       setArea("produtividade")
       setRecompensa("10")
-      setDueDate("")
+      setduedate("")
       setObjectiveId("")
       onOpenChange(false)
       onSuccess?.()
@@ -135,8 +135,8 @@ export function TaskDialog({ open, onOpenChange, onSuccess }: TaskDialogProps) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="dueDate">Data de Vencimento</Label>
-              <Input id="dueDate" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+              <Label htmlFor="duedate">Data de Vencimento</Label>
+              <Input id="duedate" type="date" value={duedate} onChange={(e) => setduedate(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="recompensa">Recompensa (XP)</Label>

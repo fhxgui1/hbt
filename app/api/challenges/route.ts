@@ -10,14 +10,21 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
+    // console.log(body)
     const challenge: Challenge = {
       id: nanoid(),
       ...body,
       completed: false,
     }
     const created = await db.createChallenge(challenge)
+
     return Response.json(created, { status: 201 })
+    // return Response.json(created, { status: 201 })
   } catch (error) {
     return Response.json({ error: "Failed to create challenge" }, { status: 400 })
   }
 }
+
+
+
+

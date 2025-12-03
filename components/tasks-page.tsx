@@ -18,6 +18,7 @@ export function TasksPage() {
       if (!response.ok) throw new Error("Failed to fetch tasks")
       const data = await response.json()
       setTasks(data)
+      console.log(data)
     } catch {
       setTasks([])
     } finally {
@@ -25,12 +26,50 @@ export function TasksPage() {
     }
   }
 
+
   useEffect(() => {
     fetchTasks()
   }, [])
 
   const handleTaskCreated = () => {
     fetchTasks()
+  }
+
+  const handleToggle = async (taskId: string) => {
+    // Atualiza o estado local imediatamente para feedback visual
+    setTasks((prevTasks) =>
+      prevTasks.map((t) =>
+        t.id === taskId ? { ...t, completed: !t.completed } : t
+      )
+    )
+
+    // Faz a requisição para o backend
+    try {
+      const task = tasks.find((t) => t.id === taskId)
+      if (!task) return
+
+      const response = await fetch(`/api/tasks/${taskId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completed: !task.completed }),
+      })
+
+      if (!response.ok) {
+        // Se falhar, reverte a mudança
+        setTasks((prevTasks) =>
+          prevTasks.map((t) =>
+            t.id === taskId ? { ...t, completed: !t.completed } : t
+          )
+        )
+      }
+    } catch (error) {
+      // Se falhar, reverte a mudança
+      setTasks((prevTasks) =>
+        prevTasks.map((t) =>
+          t.id === taskId ? { ...t, completed: !t.completed } : t
+        )
+      )
+    }
   }
 
   if (loading) {
@@ -65,7 +104,7 @@ export function TasksPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {tasks.map((task) => (
-              <TaskCard key={task.id} task={task} />
+              <TaskCard key={task.id} task={task} onToggle={handleToggle} />
             ))}
           </div>
         )}

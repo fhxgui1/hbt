@@ -21,6 +21,8 @@ export function HabitModal({ habit, open, onOpenChange, onConfirm }: HabitModalP
   }
 
   const handleConfirm = async () => {
+    console.log(completedSteps)
+    console.log(habit)
     if (onConfirm) {
       onConfirm(completedSteps)
     } else if (habit) {
@@ -28,14 +30,14 @@ export function HabitModal({ habit, open, onOpenChange, onConfirm }: HabitModalP
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          habit_id: habit.id,
           completedSteps,
-          completed: true,
           lastCompleted: new Date().toISOString(),
         }),
       })
     }
     onOpenChange(false)
-    setCompletedSteps([])
+    setCompletedSteps([])    
   }
 
   if (!habit) return null

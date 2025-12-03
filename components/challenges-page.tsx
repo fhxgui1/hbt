@@ -27,10 +27,7 @@ export function ChallengesPage() {
           nivel: 3,
           descricao: "Crie sua primeira API REST com Node.js",
           steps: [
-            { id: "1", title: "Setup do projeto", description: "Inicialize um novo projeto Node.js" },
-            { id: "2", title: "Express install", description: "Instale e configure o Express" },
-            { id: "3", title: "Primeira rota", description: "Crie uma rota GET simples" },
-          ],
+  ],
           conquista: "Desenvolvedor API Jr",
           data: "2025-01-15",
           recompensa: 100,

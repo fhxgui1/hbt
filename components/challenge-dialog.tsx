@@ -71,6 +71,7 @@ export function ChallengeDialog({ open, onOpenChange, onSuccess }: ChallengeDial
           steps,
         }),
       })
+      console.log(steps)
       if (!response.ok) throw new Error("Failed to create challenge")
       setTitulo("")
       setDescricao("")

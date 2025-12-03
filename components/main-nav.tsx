@@ -3,11 +3,12 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Target, Trophy, Zap, CheckSquare, Flame, Menu, X, Layers } from "lucide-react"
+import { LayoutDashboard, Target, Trophy, Zap, CheckSquare, Flame, Menu, X, Layers,Sprout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  // { href: "/creative", label: "Creative", icon: Sprout },
   { href: "/areas", label: "Áreas", icon: Layers },
   { href: "/challenges", label: "Desafios", icon: Target },
   { href: "/objectives", label: "Objetivos", icon: Trophy },
