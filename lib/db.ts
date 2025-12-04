@@ -148,22 +148,33 @@ export async function createObjective(obj: Objective): Promise<Objective> {
       VALUES (${obj.id}, ${area}, ${reward});
     `;
 
-  if (obj.quadrantes.length > 0) {
+  // if (obj.quadrantes.length > 0) {
 
-    for (const q of obj.quadrantes) {
-      await sql`
-      INSERT INTO objective_quadrants (id, objective_id, titulo, descricao, completed)
-      VALUES (${q.id}, ${obj.id}, ${q.titulo}, ${q.descricao}, ${q.completed});
-    `;
-      for (const step of q.steps) {
-        await sql`
-        INSERT INTO objective_quadrant_steps (id, quadrant_id, objective_id, title, description, completed)
-        VALUES (${step.id}, ${q.id}, ${obj.id}, ${step.title}, ${step.description}, ${step.completed});
-      `;
-      }
-    }
-  }
+  //   for (const q of obj.quadrantes) {
+  //     await sql`
+  //     INSERT INTO objective_quadrants (id, objective_id, titulo, descricao, completed)
+  //     VALUES (${q.id}, ${obj.id}, ${q.titulo}, ${q.descricao}, ${q.completed});
+  //   `;
+  //     for (const step of q.steps) {
+  //       await sql`
+  //       INSERT INTO objective_quadrant_steps (id, quadrant_id, objective_id, title, description, completed)
+  //       VALUES (${step.id}, ${q.id}, ${obj.id}, ${step.title}, ${step.description}, ${step.completed});
+  //     `;
+  //     }
+  //   }
+  // }
   return obj;
+}
+
+export async function deleteObjective(id: string): Promise<Objective | null> {
+  const existing = await getObjective(id);
+  if (!existing) return null;
+
+  await sql`
+    DELETE FROM objectives WHERE id = ${id};
+  `;
+
+  return existing;
 }
 
 export async function updateObjective(id: string, updates: Partial<Objective>): Promise<Objective | null> {
@@ -234,7 +245,7 @@ export async function getHabits(): Promise<Habit[]> {
 }
 
 
-export async function UpdateHabitStreak(id: string, streak: number) {
+export async function UpdateHabitStreak(id: string) {
   await sql`
     UPDATE habits
     SET streak = 0
@@ -251,15 +262,16 @@ export async function getHabit(id: string): Promise<Habit | undefined> {
 export async function createHabit(habit: Habit): Promise<Habit> {
   await sql`
     INSERT INTO habits (id, titulo, descricao, area, minimumStreak, recompensa, completed, streak)
-    VALUES (${habit.id}, ${habit.titulo}, ${habit.descricao}, ${habit.area}, ${habit.minimumStreak},
+    VALUES (${habit.id}, ${habit.titulo}, ${habit.descricao}, ${habit.area}, ${habit.minimumstreak},
             ${habit.recompensa}, ${habit.completed}, ${habit.streak});
   `;
 
-  for (const step of habit.steps)
+  for (const step of habit.steps) {
     await sql`
       INSERT INTO habit_steps (id, habit_id, title, description)
       VALUES (${step.id}, ${habit.id}, ${step.title}, ${step.description});
     `;
+  }
   return habit;
 }
 
@@ -268,9 +280,6 @@ export async function updateHabit(
   completedSteps: string[],
   lastCompleted: string
 ) {
-  console.log(id)
-  console.log(completedSteps)
-  console.log(lastCompleted)
 
   await sql`
     UPDATE habits SET
@@ -372,7 +381,7 @@ export async function updateCustomArea(id: string, updates: Partial<CustomArea>)
 
   if (!existing) return null;
 
-  const nome = updates.nome ?? existing.nome;
+  const nome = updates.name ?? existing.name;
 
   const [updated] = await sql`
     UPDATE custom_areas SET nome = ${nome}

@@ -79,16 +79,21 @@ export default function ObjectivePage() {
   const handleAddQuadrant = async () => {
     if (!objective || !newQuadrant.titulo.trim()) return
 
+    const newQuadrantId = Date.now().toString()
+    const stepsWithIds = newQuadrant.steps.map(step => ({
+      ...step,
+      quadrant_id: newQuadrantId
+    }))
+
     const updatedQuadrants = [
       ...(objective.quadrantes || []),
-      { id: Date.now().toString(), ...newQuadrant, completed: false },
+      { id: newQuadrantId, objective_id: objective.id, titulo: newQuadrant.titulo, descricao: newQuadrant.descricao, steps: stepsWithIds, completed: false },
     ]
     await fetch(`/api/objectives/${objective.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quadrantes: updatedQuadrants }),
     })
-
     setObjective({ ...objective, quadrantes: updatedQuadrants })
     setShowQuadrantForm(false)
     setNewQuadrant({ titulo: "", descricao: "", steps: [{ title: "", description: "" }] })
@@ -331,7 +336,7 @@ export default function ObjectivePage() {
                       >
                         <div>
                           <p className="font-medium">{habit.titulo}</p>
-                          <p className="text-sm text-muted-foreground">Mínimo: {habit.minimumStreak} dias</p>
+                          <p className="text-sm text-muted-foreground">Mínimo: {habit.minimumstreak} dias</p>
                         </div>
                         <Badge variant="secondary">{habit.recompensa} XP</Badge>
                       </div>

@@ -1,26 +1,29 @@
+
+
 "use client"
 
-import { useState } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { useState } from "react" 
+import Link from "next/link" 
+import { usePathname } from "next/navigation" 
 import { LayoutDashboard, Target, Trophy, Zap, CheckSquare, Flame, Menu, X, Layers,Sprout } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button" 
 
 const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  // { href: "/creative", label: "Creative", icon: Sprout },
-  { href: "/areas", label: "Áreas", icon: Layers },
-  { href: "/challenges", label: "Desafios", icon: Target },
-  { href: "/objectives", label: "Objetivos", icon: Trophy },
-  { href: "/habits", label: "Hábitos", icon: Flame },
-  { href: "/tasks", label: "Tarefas", icon: CheckSquare },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }, 
+  { href: "/areas", label: "Áreas", icon: Layers }, 
+  { href: "/challenges", label: "Desafios", icon: Target }, 
+  { href: "/objectives", label: "Objetivos", icon: Trophy }, 
+  { href: "/habits", label: "Hábitos", icon: Flame }, 
+  { href: "/tasks", label: "Tarefas", icon: CheckSquare }, 
 ]
+
 
 export function MainNav() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
 
   return (
+
     <nav className="border-b border-border bg-background sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between gap-4">

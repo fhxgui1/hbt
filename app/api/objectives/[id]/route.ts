@@ -12,3 +12,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const updated = await db.updateObjective(id, body)
   return updated ? Response.json(updated) : Response.json({ error: "Not found" }, { status: 404 })
 }
+
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params
+    const deleted = await db.deleteObjective(id)
+    return Response.json(deleted)
+  } catch (error) {
+    return Response.json({ error: "Failed to delete objective" }, { status: 400 })
+  }
+}

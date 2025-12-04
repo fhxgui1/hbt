@@ -30,6 +30,7 @@ export function ObjectivesPage() {
   }, [])
 
   const handleObjectiveCreated = () => {
+    console.log(objectives)
     fetchObjectives()
   }
 

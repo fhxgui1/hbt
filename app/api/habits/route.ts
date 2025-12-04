@@ -1,4 +1,4 @@
-import { getHabits,createHabit } from "@/lib/db"
+import { getHabits, createHabit } from "@/lib/db"
 import { nanoid } from "nanoid"
 import type { Habit } from "@/lib/types"
 
@@ -11,14 +11,22 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
+
+    // Adicionar IDs aos steps caso não tenham
+    const stepsWithIds = (body.steps || []).map((step: any) => ({
+      ...step,
+      id: step.id || Math.random().toString(36).substring(2, 9)
+    }))
+
     const habit: Habit = {
       id: nanoid(),
       ...body,
+      steps: stepsWithIds,
       completed: false,
       streak: 0,
     }
-    storage.addHabit(habit)
-    createHabit(habit)
+    // torage.addHabit(habit)
+    await createHabit(habit)
 
     return Response.json(habit, { status: 201 })
   } catch (error) {

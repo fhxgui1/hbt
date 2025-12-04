@@ -42,7 +42,8 @@ export type Block =
 
 export interface TextBlock {
   type: "text";
-  content: string; // HTML ou texto formatado (ex.: output de editor rich-text)
+  content: string; 
+  // HTML ou texto formatado (ex.: output de editor rich-text)
 }
 
 export interface TitleBlock {

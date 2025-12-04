@@ -55,8 +55,10 @@ export function HabitDialog({ open, onOpenChange, onSuccess }: HabitDialogProps)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
+
     e.preventDefault()
     setLoading(true)
+    // console.log(steps)
     try {
       const response = await fetch("/api/habits", {
         method: "POST",
